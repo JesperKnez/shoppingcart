@@ -1,0 +1,6 @@
+package menus;
+
+public enum MenuType
+{
+    MAINMENU, PRODUCTMANAGER, DISCOUNTMANAGER, STOCKMANAGER
+}
