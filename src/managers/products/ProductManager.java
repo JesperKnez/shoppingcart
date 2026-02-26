@@ -7,8 +7,13 @@ import java.util.Optional;
 
 public class ProductManager
 {
-    private StockManager stockManager;
+    private final StockManager stockManager;
     private final ArrayList<Product> products;
+
+    public StockManager getStockManager()
+    {
+        return stockManager;
+    }
 
     public Product[] getProducts()
     {
@@ -68,6 +73,11 @@ public class ProductManager
         int productIdToModify = Integer.parseInt(IO.readln("Type the ID of the product to modify:"));
 
         return products.stream().filter(product -> product.getId() == productIdToModify).findFirst();
+    }
+
+    public Optional<Product> getProductById(int id)
+    {
+        return products.stream().filter(product -> product.getId() == id).findFirst();
     }
 
 }
